@@ -305,12 +305,16 @@ plot_pathway <- function( rg, regulation.step, regulation.flow, gene.from,
         )
         
         title( plot.pw.title, cex.main = 2, font.main = 1 )
-        
         dev.off()
+
+        print(paste("graph info now in plt dir ",plot.dir))
+        graph.pw.file.name.info <- sprintf( "%s_%02d.info", plot.pw.file.name.base, pathway.next.idx )
+        #ile = file.path( plot.dir, plot.pw.file.name )
+        writeLines(plot.pw.title, con = file.path( plot.dir,graph.pw.file.name.info))
+        #writeLines(plot.pw.title, con = graph.pw.file.name.info)
         
-        graph.pw.file.name <- sprintf( "%s_%02d.RData", plot.pw.file.name.base, 
-                                      pathway.next.idx )
-        save(rg.pathway, file = graph.pw.file.name)
+        graph.pw.file.name <- sprintf( "%s_%02d.RData", plot.pw.file.name.base, pathway.next.idx )
+        save(rg.pathway, file = file.path( plot.dir,graph.pw.file.name))
         
         pathway.next.idx <- pathway.next.idx + 1
     }
